@@ -38,16 +38,20 @@ DATA_PATH = os.path.join(
 
 df = pd.read_excel(DATA_PATH)
 
-materials = sorted(
-    df["Material"]
-        .dropna()
-        .unique()
+materials_df = (
+    df[["Material", "Short Text"]]
+    .dropna(subset=["Material"])
+    .drop_duplicates(subset=["Material"])
+    .sort_values("Material")
 )
 
-materials = [
-    str(int(x))
-    for x in materials
-]
+materials = []
+
+for _, row in materials_df.iterrows():
+    materials.append({
+        "material": str(int(row["Material"])),
+        "short_text": row["Short Text"]
+    })
 
 def prediction(request):
 

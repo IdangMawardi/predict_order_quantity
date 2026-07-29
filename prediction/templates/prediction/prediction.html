@@ -32,10 +32,11 @@
 
                 <select class="form-select" name="material">
 
-                    {% for material in materials %}
+                    {% for item in materials %}
 
-                    <option value="{{ material }}" {% if material == selected_material %}selected{% endif %}>
-                        {{ material }}
+                    <option value="{{ item.material }}"
+                        {% if item.material == selected_material %}selected{% endif %}>
+                        {{ item.material }} - {{ item.short_text }}
                     </option>
 
                     {% endfor %}
