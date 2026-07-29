@@ -1,0 +1,10 @@
+env312/
+venv/
+env/
+__pycache__/
+*.pyc
+db.sqlite3
+prediction.zip
+.vscode/
+.idea/
+.env
